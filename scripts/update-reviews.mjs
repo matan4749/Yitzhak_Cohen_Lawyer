@@ -1,5 +1,5 @@
 // מביא את הביקורות מגוגל (דרך SerpAPI) ושומר אותן ב-cohen-card/reviews.json.
-// רץ לבד פעם ביום דרך .github/workflows/reviews.yml. המפתח נמצא רק ב-GitHub Secrets.
+// רץ לבד פעמיים ביום דרך .github/workflows/reviews.yml. המפתח נמצא רק ב-GitHub Secrets.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const FILE = process.env.REVIEWS_FILE || new URL('../cohen-card/reviews.json', import.meta.url);

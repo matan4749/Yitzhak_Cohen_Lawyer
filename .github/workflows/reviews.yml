@@ -1,7 +1,7 @@
 name: עדכון ביקורות מגוגל
 on:
   schedule:
-    - cron: '17 3 * * *' # כל יום לפנות בוקר
+    - cron: '17 4,16 * * *' # פעמיים ביום, בוקר וערב
   workflow_dispatch: # כפתור להרצה ידנית
 permissions:
   contents: write

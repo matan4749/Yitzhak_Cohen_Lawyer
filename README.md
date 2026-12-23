@@ -14,7 +14,7 @@
 | `cohen-card/accessibility.html` | הצהרת הנגישות |
 | `cohen-card/reviews.json` | הביקורות מגוגל. מתעדכן לבד, לא עורכים ידנית |
 | `scripts/update-reviews.mjs` | מביא את הביקורות מגוגל |
-| `.github/workflows/reviews.yml` | מריץ את העדכון פעם ביום |
+| `.github/workflows/reviews.yml` | מריץ את העדכון פעמיים ביום |
 
 HTML, CSS ו-JavaScript בלבד, בלי שרת ובלי שלב בנייה.
 
@@ -24,6 +24,6 @@ HTML, CSS ו-JavaScript בלבד, בלי שרת ובלי שלב בנייה.
 2. ב-GitHub: **Settings > Secrets and variables > Actions > New repository secret**. השם: `SERPAPI_KEY`.
 3. בלשונית **Actions** בוחרים "עדכון ביקורות מגוגל" ולוחצים **Run workflow** לבדיקה.
 
-מכאן זה רץ לבד כל יום. אם יש תקלה, הביקורות הקיימות נשארות באתר ו-GitHub מדווח על הכישלון.
+מכאן זה רץ לבד פעמיים ביום. אם יש תקלה, הביקורות הקיימות נשארות באתר ו-GitHub מדווח על הכישלון.
 
 לא שומרים מפתחות או סיסמאות בקבצים, כי הריפו פתוח לכולם.
