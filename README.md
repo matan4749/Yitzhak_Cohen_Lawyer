@@ -11,6 +11,7 @@
 | קובץ | תפקיד |
 |---|---|
 | `cohen-card/index.html` | כל האתר: עיצוב, תוכן וקוד |
+| `cohen-card/accessibility.html` | הצהרת הנגישות |
 | `cohen-card/reviews.json` | הביקורות מגוגל. מתעדכן לבד, לא עורכים ידנית |
 | `scripts/update-reviews.mjs` | מביא את הביקורות מגוגל |
 | `.github/workflows/reviews.yml` | מריץ את העדכון פעם ביום |
