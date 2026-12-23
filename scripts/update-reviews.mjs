@@ -18,7 +18,7 @@ async function page(token) {
 }
 const clean = r => ({
   id: r.review_id || null, name: r.user?.name || 'לקוח', rating: r.rating || 5,
-  date: r.iso_date || null, text: (r.extracted_snippet?.original || r.snippet || '').replace(/\s*\n\s*/g, ' ').trim(),
+  photo: r.user?.thumbnail || null, date: r.iso_date || null, text: (r.extracted_snippet?.original || r.snippet || '').replace(/\s*\n\s*/g, ' ').trim(),
 });
 
 const old = JSON.parse(await readFile(FILE, 'utf8'));
@@ -40,6 +40,8 @@ for (let i = 0; token && i < 15; i++) {
 }
 const reviews = [...new Map(got.map(r => [r.id || r.name + r.text, r])).values()];
 if (reviews.length < old.reviews.length / 2) throw new Error(`התקבלו רק ${reviews.length} ביקורות מתוך ${old.reviews.length}, לא שומר`);
+
+reviews.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)); // מהחדשה לישנה
 
 const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
 await writeFile(FILE, JSON.stringify({
